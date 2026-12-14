@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Login - Zaikabox</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+
+    <link rel="stylesheet" href="CSS/login-new.css">
+    </head>
+    <body>
+
+        <div id="toast-container"></div>
+
+    <div id="bg-slideshow-container">
+    	<div id="bg-slideshow-1"></div>
+    	<div id="bg-slideshow-2"></div>
+	</div>
+
+    <!-- Modern Login Layout -->
+    <div class="login-layout">
+        <!-- Left Side - Branding -->
+        <div class="login-left">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" class="logo-icon">
+                        <path d="M8.1,13.34L3.91,9.16C2.35,7.59 2.35,5.06 3.91,3.5L10.93,10.5L8.1,13.34M13.41,13L20.29,19.88L18.88,21.29L12,14.41L5.12,21.29L3.71,19.88L10.59,13L5.83,8.24L7.24,6.83L12,11.59L16.76,6.83L18.17,8.24L13.41,13M21.38,8.56C22.15,7.8 22.15,6.54 21.38,5.78L18.22,2.62C17.46,1.85 16.2,1.85 15.44,2.62L14.03,4.03L19.97,9.97L21.38,8.56Z" />
+                    </svg>
+                </div>
+                <h1 class="brand-title">ZaikaBox</h1>
+                <p class="brand-subtitle">Discover amazing recipes from around the world</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fa fa-search"></i>
+                        <span>Smart Recipe Search</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa fa-heart"></i>
+                        <span>Save Your Favorites</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa fa-users"></i>
+                        <span>Share with Friends</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-right">
+            <div class="login-container">
+                <div class="welcome-text">
+                    <h2 id="form-title">Welcome Back</h2>
+                    <p>Sign in to continue your culinary journey</p>
+                </div>
+
+                <form id="auth-form" class="auth-form">
+                    <div class="input-group">
+                        <label for="email-field">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa fa-envelope input-icon"></i>
+                            <input id="email-field" type="email" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                        <div class="field-error" id="email-error"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password-field">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa fa-lock input-icon"></i>
+                            <input id="password-field" type="password" class="form-input" placeholder="Enter your password" required>
+                            <span class="fa fa-eye field-icon toggle-password" id="toggle-password"></span>
+                        </div>
+                        <div class="password-strength" id="password-strength" style="display: none;">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <div class="strength-text" id="strength-text">Password strength</div>
+                            <div class="strength-requirements" id="strength-requirements">
+                                <div class="requirement" id="req-length">
+                                    <i class="fa fa-times"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <i class="fa fa-times"></i>
+                                    <span>One uppercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <i class="fa fa-times"></i>
+                                    <span>One lowercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-number">
+                                    <i class="fa fa-times"></i>
+                                    <span>One number</span>
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <i class="fa fa-times"></i>
+                                    <span>One special character</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field-error" id="password-error"></div>
+                    </div>
+
+                    <div class="input-group" id="confirm-password-group" style="display: none;">
+                        <label for="confirm-password-field">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa fa-lock input-icon"></i>
+                            <input id="confirm-password-field" type="password" class="form-input" placeholder="Confirm your password">
+                            <span class="fa fa-eye field-icon toggle-confirm-password" id="toggle-confirm-password"></span>
+                        </div>
+                        <div class="password-match" id="password-match" style="display: none;">
+                            <div class="match-indicator" id="match-indicator">
+                                <i class="fa fa-times"></i>
+                                <span id="match-text">Passwords do not match</span>
+                            </div>
+                        </div>
+                        <div class="field-error" id="confirm-password-error"></div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me" checked>
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" id="forgot-password-link" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button id="submit-button" type="submit" class="auth-btn primary-btn">
+                        <span class="btn-text">Sign In</span>
+                        <i class="fa fa-spinner fa-spin btn-spinner" style="display: none;"></i>
+                    </button>
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <button type="button" class="auth-btn google-btn" id="google-signin">
+                        <i class="fa fa-google"></i>
+                        <span>Google</span>
+                    </button>
+
+                    <div class="auth-switch">
+                        <p id="toggle-auth-mode">
+                            Don't have an account? <a href="#" class="auth-link">Create Account</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgot-password-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reset Password</h3>
+                <button class="modal-close" id="close-forgot-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your email address and we'll send you a link to reset your password.</p>
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fa fa-envelope input-icon"></i>
+                            <input id="forgot-email-field" type="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="field-error" id="forgot-email-error"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" id="send-reset-btn">
+                        <span class="btn-text">Send Reset Link</span>
+                        <i class="fa fa-spinner fa-spin btn-spinner" style="display: none;"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="JS/auth.js"></script>
+    <script type="module" src="JS/slideshow.js"></script>
+    </body>
+</html>

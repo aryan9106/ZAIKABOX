@@ -1,0 +1,4 @@
+# Netlify redirects file
+# Only redirect specific routes, not all files
+/profile    /profile.html   200
+/login      /login.html     200
