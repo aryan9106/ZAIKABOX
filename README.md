@@ -198,58 +198,7 @@ The suite covers Pydantic recipe JSON validation (including fenced JSON and mixe
 
 ---
 
-## 📸 Project Gallery
 
-<div align="center">
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo1.png" alt="Home Page" width="300"/>
-      <br/><strong>🏠 Home Dashboard</strong>
-    </td>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo2.png" alt="Login Page" width="300"/>
-      <br/><strong>🔐 Authentication</strong>
-    </td>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo3.jpg" alt="Mobile View" width="300"/>
-      <br/><strong>📱 Mobile Experience</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo4.png" alt="Recipe Modal" width="300"/>
-      <br/><strong>🍽️ Recipe Details</strong>
-    </td>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo5.png" alt="Profile Page" width="300"/>
-      <br/><strong>👤 User Profile</strong>
-    </td>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo6.png" alt="Search Interface" width="300"/>
-      <br/><strong>🔍 Advanced Search</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo7.png" alt="Pantry Search" width="300"/>
-      <br/><strong>🥘 Pantry Search</strong>
-    </td>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo8.png" alt="Bookmarks" width="300"/>
-      <br/><strong>📚 Saved Recipes</strong>
-    </td>
-    <td align="center" width="33%">
-      <img src="ZAIKABOX/images/photo9.png" alt="Random Generator" width="300"/>
-      <br/><strong>🎲 Random Discovery</strong>
-    </td>
-  </tr>
-</table>
-
-</div>
-
----
 
 ## 👥 Development Team
 
